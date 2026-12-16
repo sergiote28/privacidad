@@ -503,6 +503,13 @@ nav.tabs button.on:before{content:"";position:absolute;top:0;width:34px;height:3
         <button data-u="sub"><small>Con acceso</small><b id="uPen" style="color:var(--hot)">0</b></button>
         <button data-u="bloqueado"><small>Bloqueados</small><b id="uBlk" style="color:var(--crash)">0</b></button>
       </div>
+      <h3 class="sec" style="margin-top:14px">Planes</h3>
+      <div class="sum" style="grid-template-columns:repeat(4,1fr)">
+        <button data-u="prueba"><small>En prueba</small><b id="pPru" style="color:var(--hot)">0</b></button>
+        <button data-u="vencida"><small>Vencidos</small><b id="pVen" style="color:var(--crash)">0</b></button>
+        <button data-u="mensual"><small>Mensual</small><b id="pMen" style="color:var(--boom)">0</b></button>
+        <button data-u="anual"><small>Anual</small><b id="pAnu" style="color:var(--vio2)">0</b></button>
+      </div>
       <div class="field" style="margin-top:12px"><input id="uSearch" placeholder="Buscar por correo"></div>
       <div id="uList"></div>
       <button class="btn btn-ghost" id="btnUReload">Actualizar lista</button>
@@ -989,11 +996,23 @@ function loadUsers(){
 }
 function trialEndU(u){ var s = tsMs(u.pruebaInicio); return s ? s + TRIAL_MS : 0; }
 function hasAccessU(u){ return u.estado !== "bloqueado" && (u.manual || ADMINS.indexOf((u.email||"").toLowerCase()) >= 0 || (u.suscripcion && u.suscripcion.activa) || trialEndU(u) > Date.now()); }
+/* Plan de cada usuario: prueba, vencida (prueba terminada sin pagar), mensual, anual, gratis o admin */
+function planU(u){
+  if (ADMINS.indexOf((u.email||"").toLowerCase()) >= 0) return "admin";
+  if (u.manual) return "gratis";
+  var sb = u.suscripcion;
+  if (sb && sb.activa) return sb.plan === "anual" ? "anual" : "mensual";
+  if (trialEndU(u) > Date.now()) return "prueba";
+  return "vencida";
+}
+var PLANES = ["prueba","vencida","mensual","anual"];
 function renderUsers(){
   var c = { activo:0, pendiente:0, bloqueado:0 }; USERS.forEach(function(u){ c[u.estado] = (c[u.estado]||0) + 1; });
+  var cp = { prueba:0, vencida:0, mensual:0, anual:0 }; USERS.forEach(function(u){ var k = planU(u); if (k in cp) cp[k]++; });
+  $("pPru").textContent = cp.prueba; $("pVen").textContent = cp.vencida; $("pMen").textContent = cp.mensual; $("pAnu").textContent = cp.anual;
   $("uAll").textContent = USERS.length; $("uAct").textContent = c.activo; $("uPen").textContent = USERS.filter(hasAccessU).length; $("uBlk").textContent = c.bloqueado;
   var q = $("uSearch").value.trim().toLowerCase();
-  var L = USERS.filter(function(u){ return (uFilter === "all" || (uFilter === "sub" ? hasAccessU(u) : u.estado === uFilter)) && (!q || (u.email||"").indexOf(q) >= 0); });
+  var L = USERS.filter(function(u){ return (uFilter === "all" || (uFilter === "sub" ? hasAccessU(u) : PLANES.indexOf(uFilter) >= 0 ? planU(u) === uFilter : u.estado === uFilter)) && (!q || (u.email||"").indexOf(q) >= 0); });
   $("uList").innerHTML = L.length ? L.map(function(u){
     var acts = [];
     if (ADMINS.indexOf((u.email||"").toLowerCase()) >= 0) return '<div class="urow"><div class="em">' + u.email + '<span class="st activo">ADMINISTRADOR</span></div><div class="mt">Registro: ' + fdate(u.creado) + ' · Último acceso: ' + fdate(u.ultimoAcceso) + '</div></div>';

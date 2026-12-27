@@ -284,6 +284,69 @@ nav.tabs button.on:before{content:"";position:absolute;top:0;width:34px;height:3
 .risk p{color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:10px}
 .risk ul{margin:0 0 16px 18px;color:var(--text);font-size:14px;line-height:1.55}
 .risk li{margin-bottom:8px}
+/* ===== ASISTENTE IA ===== */
+.ai{position:relative;margin:10px 0 4px;background:linear-gradient(135deg,#1a1830,#141225);border:1px solid var(--line2);border-radius:20px;padding:12px;overflow:hidden;box-shadow:0 12px 40px #0007}
+.ai:before{content:"";position:absolute;inset:-40% -10% auto auto;width:180px;height:180px;background:radial-gradient(circle,#22d3ee22,transparent 70%);pointer-events:none}
+.aiTop{display:flex;align-items:center;gap:10px}
+.aiAv{width:54px;height:54px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2a2550,#120f22);border:1.5px solid #8b5cf6aa;box-shadow:0 0 0 3px #8b5cf622,0 0 22px #22d3ee44;display:grid;place-items:center;position:relative}
+.aiAv svg{width:44px;height:44px}
+.aiAv .ring{position:absolute;inset:-5px;border-radius:50%;border:1.5px solid #22d3ee55;animation:aiRing 3s linear infinite}
+@keyframes aiRing{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.aiAv .mb{transform-origin:center;transform-box:fill-box;transform:scaleY(.25);transition:transform .1s}
+.aiAv.talk .mb{animation:aiTalk .42s ease-in-out infinite alternate}
+.aiAv.talk .mb:nth-child(2){animation-delay:.12s}.aiAv.talk .mb:nth-child(3){animation-delay:.24s}.aiAv.talk .mb:nth-child(4){animation-delay:.06s}
+@keyframes aiTalk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.aiAv .eye{animation:aiBlink 5s infinite}
+@keyframes aiBlink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.aiAv .eye{transform-origin:center;transform-box:fill-box}
+.aiT{flex:1;min-width:0}
+.aiT b{font-family:var(--head);font-weight:800;font-size:16px;letter-spacing:.5px}
+.aiT b span{font-size:11px;padding:2px 6px;border-radius:6px;margin-left:4px;background:linear-gradient(90deg,var(--vio),var(--cyan));color:#fff;vertical-align:middle;letter-spacing:1px}
+.aiT small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35;margin-top:3px}
+.aiT small .dot{display:inline-block;margin-right:5px;vertical-align:1px}
+.aiBtns{display:flex;gap:6px;flex:none}
+.aiB{height:32px;min-width:32px;padding:0 9px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);font-family:var(--head);font-size:12px;font-weight:600;color:var(--muted);display:grid;place-items:center}
+.aiB svg{width:16px;height:16px}
+.aiB.on{color:var(--cyan);border-color:#22d3ee66}
+.aiBody{margin-top:10px;padding:12px;border-radius:14px;background:#0c0b14b3;border:1px solid var(--line);font-size:13.5px;line-height:1.55}
+.aiBody .h{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--head);font-weight:800;margin-bottom:6px}
+.aiBody .h b{font-size:15px}.aiBody .h span{font-size:18px}
+.aiBody .strong{color:var(--boom);font-weight:700;margin-top:6px}
+.aiBody .fine{margin-top:8px}
+/* ===== ÍNDICES POR CONFIANZA ===== */
+.ccTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.ccTop .seg{overflow-x:auto;scrollbar-width:none}
+.ccTop .seg button{padding:6px 9px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc{position:relative;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px 10px 9px;overflow:hidden;transition:transform .1s}
+.cc:active{transform:scale(.97)}
+.cc svg.sp{position:absolute;left:0;right:0;bottom:0;width:100%;height:60%;opacity:.22;pointer-events:none}
+.cc.z90{border-color:var(--hot);box-shadow:0 0 0 1px #ffc53d55,0 0 18px #ffc53d22}
+.cc.z95{border-color:var(--crash);box-shadow:0 0 0 1px #ff547066,0 0 22px #ff547033}
+.cc .ccH{display:flex;justify-content:space-between;align-items:baseline;gap:6px;position:relative}
+.cc .ccH b{font-family:var(--head);font-weight:800;font-size:13px;letter-spacing:.3px}
+.cc.boom .ccH b{color:var(--boom)}.cc.crash .ccH b{color:var(--crash)}
+.cc .ccP{font-family:var(--head);font-weight:800;font-size:21px}
+.cc .ccS{position:relative;font-size:11.5px;font-weight:700;margin:1px 0 6px}
+.cc .ccR{position:relative;display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--muted);margin-top:2px}
+.cc .ccR b{color:var(--text);font-family:var(--head);font-weight:600;font-size:11.5px;font-variant-numeric:tabular-nums;text-align:right}
+.cc.pend{opacity:.55}
+.cc .ccR.z{display:block}.cc .ccR.z b{display:block;text-align:left;margin-top:1px}
+/* ===== GRÁFICO: datos de vela, zonas y temporalidades ===== */
+.ohlc{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 6px;font-family:var(--head);font-size:11.5px;color:var(--muted)}
+.ohlc b{font-weight:600;font-variant-numeric:tabular-nums}
+#chartW{flex:1;min-height:0;margin:0 8px 6px;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+#chartW #chart{position:absolute;inset:0;margin:0;border:0;border-radius:0}
+#cvZones{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.mtf{display:flex;gap:6px;overflow-x:auto;padding:0 8px 8px;scrollbar-width:none;flex:none}
+.mtf button{flex:none;width:118px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px 7px 5px}
+.mtf button.on{border-color:var(--cyan);box-shadow:0 0 0 1px #22d3ee55,inset 0 0 18px #22d3ee14}
+.mtf .mh{display:flex;align-items:center;gap:5px;font-family:var(--head);font-size:11px}
+.mtf .mh b{font-weight:800}
+.mtf .mh .cd{color:var(--muted);font-variant-numeric:tabular-nums;background:var(--bg2);border-radius:5px;padding:0 4px}
+.mtf .mh .ar{font-weight:800}
+.mtf .mh .pr{margin-left:auto;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+.mtf canvas{display:block;width:100%;height:42px;margin-top:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -371,7 +434,7 @@ nav.tabs button.on:before{content:"";position:absolute;top:0;width:34px;height:3
       <div class="live"><i class="dot" id="liveDot"></i><span id="liveTxt">Conectando…</span></div>
       <div style="display:flex;gap:8px;align-items:center">
         <button class="sndBtn" id="sndBtn" aria-label="Silenciar sonido"></button>
-        <div class="seg" id="tfs"></div>
+        <div class="seg hidden" id="tfs"></div>
       </div>
     </div>
   </header>
@@ -380,6 +443,23 @@ nav.tabs button.on:before{content:"";position:absolute;top:0;width:34px;height:3
     <div class="page" id="pgScan">
       <div class="notice hidden" id="notice"></div>
       <div class="notice trialbar hidden" id="trialBar"><span id="trialBarTxt"></span><button class="link" id="btnTrialPlans">Ver planes</button></div>
+      <div class="ai" id="ai">
+        <div class="aiTop">
+          <div class="aiAv" id="aiAv"><i class="ring"></i><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="aiG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b794ff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><line x1="32" y1="6" x2="32" y2="13" stroke="url(#aiG)" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="5" r="3" fill="#22d3ee"/><rect x="11" y="13" width="42" height="38" rx="14" fill="#1b1838" stroke="url(#aiG)" stroke-width="2.4"/><rect x="5" y="26" width="6" height="12" rx="3" fill="#8b5cf6"/><rect x="53" y="26" width="6" height="12" rx="3" fill="#8b5cf6"/><rect x="17" y="20" width="30" height="15" rx="7.5" fill="#0a0918"/><ellipse class="eye" cx="25" cy="27.5" rx="3.6" ry="4" fill="#22d3ee"/><ellipse class="eye" cx="39" cy="27.5" rx="3.6" ry="4" fill="#22d3ee"/><g fill="#b794ff"><rect class="mb" x="23" y="39" width="3" height="8" rx="1.5"/><rect class="mb" x="28" y="38" width="3" height="10" rx="1.5"/><rect class="mb" x="33" y="38" width="3" height="10" rx="1.5"/><rect class="mb" x="38" y="39" width="3" height="8" rx="1.5"/></g></svg></div>
+          <div class="aiT"><b>Mira<span>IA</span></b><small id="aiSt">Vigilando el mercado</small></div>
+          <div class="aiBtns">
+            <button class="aiB" id="aiVoice" aria-label="Voz del asistente"></button>
+            <button class="aiB" id="aiRep">Repetir</button>
+            <button class="aiB" id="aiTog">Mostrar</button>
+          </div>
+        </div>
+        <div class="aiBody hidden" id="aiBody"></div>
+      </div>
+
+      <h3 class="sec">Índices por confianza <span id="ccZone"></span></h3>
+      <div class="ccTop"><span style="font-size:12px;color:var(--muted)">Temporalidad</span><div class="seg" id="ccTfs"></div></div>
+      <div class="cgrid" id="cgrid"></div>
+
       <div class="upd">
         <span>Último dato: <b id="updAge">—</b></span>
         <button class="btnUpd" id="btnUpd" aria-label="Actualizar los datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg><span id="btnUpdTxt" style="color:inherit;font-size:13px">Actualizar</span></button>
@@ -553,12 +633,14 @@ nav.tabs button.on:before{content:"";position:absolute;top:0;width:34px;height:3
     <div class="t"><b id="cvName"></b><div id="cvSub"></div></div>
     <button class="ib" id="cvClose" aria-label="Cerrar gráfico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="cvb"><span class="sig" id="cvSig"></span><div class="seg" id="cvTfs"></div></div>
+  <div class="cvb"><span class="sig" id="cvSig"></span></div>
+  <div class="ohlc" id="cvOhlc"></div>
   <div class="lg2">
     <span><i style="background:#ffd54a"></i>EMA 20</span><span><i style="background:#f59e0b"></i>EMA 50</span>
-    <span><i style="background:#b794ff"></i>EMA 200</span><span>▼▲ señal ≥90%</span>
+    <span><i style="background:#b794ff"></i>EMA 200</span><span><i style="background:#2ee6a6;height:8px;opacity:.6"></i>Soporte</span><span><i style="background:#ff5470;height:8px;opacity:.6"></i>Resistencia</span>
   </div>
-  <div id="chart"></div>
+  <div id="chartW"><div id="chart"></div><canvas id="cvZones"></canvas></div>
+  <div class="mtf" id="cvMtf"></div>
   <div class="cvf" id="cvFoot"></div>
 </div>
 
@@ -573,8 +655,8 @@ var CFG = window.MTS_CONFIG, C = window.MTCore;
 function $(id){ return document.getElementById(id); }
 function show(id){ $(id).classList.remove("hidden"); }
 function hide(id){ $(id).classList.add("hidden"); }
-var TF = [["M5",300],["H1",3600],["H4",14400]];
-function tfName(v){ for (var i=0;i<TF.length;i++) if (TF[i][1]===v) return TF[i][0]; return v+"s"; }
+var TF = [["M5",300],["M15",900],["M30",1800],["H1",3600],["H4",14400],["D1",86400]];
+function tfName(v){ for (var i=0;i<TF.length;i++) if (TF[i][1]===v) return TF[i][0]; return v===60 ? "M1" : v+"s"; }
 function fmt(n,d){ if (n==null||isNaN(n)) return "—"; d = d==null?2:d; return Number(n).toLocaleString((window.MTS_LOCALE||"es-CO"),{minimumFractionDigits:d,maximumFractionDigits:d}); }
 function hhmm(t){ var d = new Date(t); return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
 function store(k,v){ try { if (v===undefined) return JSON.parse(localStorage.getItem("mts_"+k)); localStorage.setItem("mts_"+k, JSON.stringify(v)); } catch(e){ return null; } }
@@ -1131,7 +1213,9 @@ function startApp(){
   if (S.isAdmin) buildSltpEditor();
   if (S.running) return; S.running = true;
   S.indices = C.INDICES.map(function(ix){ return Object.assign({}, ix, { symbol: ix.fallback }); });
-  buildSeg($("tfs"), function(){ return S.tf; }, function(v){ S.tf = v; subscribeAll(); });
+  var setTf = function(v){ S.tf = v; subscribeAll(); buildSeg($("tfs"), function(){ return S.tf; }, setTf); buildSeg($("ccTfs"), function(){ return S.tf; }, setTf); };
+  buildSeg($("tfs"), function(){ return S.tf; }, setTf);
+  buildSeg($("ccTfs"), function(){ return S.tf; }, setTf);
   initSettings(); renderFeed(); render();
   feed = new Feed(); feed.onOpen = initFeed; feed.onMsg = onMessage; feed.open();
   if (!S.timers) { S.timers = true; setInterval(tickUi, 1000); setInterval(watchdog, 15000); }
@@ -1223,6 +1307,7 @@ var REPEAT_MS = 45*60*1000;
 function recompute(sym){
   var ix = ixOf(sym); if (!ix) return;
   var r = C.analyze(ix, S.data[sym], CFG, 0, 0); if (!r) return;
+  r.lv = C.levels(S.data[sym]); r.streak = C.streak(S.data[sym]);
   S.res[sym] = r;
   var lvls = CFG.alertLevels || [90,95], changed = false;
   lvls.forEach(function(lv){
@@ -1247,6 +1332,7 @@ function fireSignal(r, lv){
     sendTelegram(tgText(sig)).then(function(ok){ sig.tg = ok; store("hist", S.hist); renderFeed(); });
   }
   renderFeed();
+  aiSignal(r, lv);
 }
 function tgText(s, test){
   var crash = s.kind === "crash";
@@ -1544,6 +1630,8 @@ function render(){
   Array.prototype.forEach.call($("rows").querySelectorAll("button.prow"), function(b){ b.onclick = function(){ openSheet(b.getAttribute("data-sym")); }; });
   if (S.sheetSym) renderSheet();
   renderPrices();
+  renderCards();
+  aiUpdate();
 }
 /* Idioma */
 (window.MTS_LANGS || [["es","Español"],["en","English"]]).forEach(function(l){ var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1]; $("langSel").appendChild(o); });
@@ -1689,7 +1777,178 @@ function tickUi(){
   $("updAge").textContent = age === null ? "—" : (age < 2 ? "ahora" : age < 60 ? "hace " + age + " s" : "hace " + Math.floor(age/60) + " min");
   $("updAge").style.color = age !== null && age > 30 ? "var(--hot)" : "";
   if (S.dirty) { S.dirty = false; render(); }
+  if (CV.open) mtfTick();
 }
+
+
+
+/* ===== Textos nuevos (asistente, tarjetas y gráfico) en cada idioma ===== */
+var LX = {
+  es:{watch:"Vigilando el mercado",conn:"Conectando con el mercado…",inzone:"{n} índices en zona",analyzing:"Analizando {name}",rep:"Repetir",show:"Mostrar",hide:"Ocultar",title:"Índices por confianza",tfl:"Temporalidad",zc:"{n} en zona",price:"Precio",sup:"Soporte",res:"Resistencia",t1:"toque",tn:"toques",loading:"Cargando…",nodata:"Sin datos",ob95:"Sobrecompra extrema",ob90:"Sobrecompra fuerte",os95:"Sobreventa extrema",os90:"Sobreventa fuerte",near:"Acercándose a zona",normal:"Normal",strong:"Lectura fuerte: confianza alta y precio junto a un nivel tocado varias veces.",fine:"Lectura automática del RSI y de los niveles del gráfico. No es una recomendación ni garantiza el resultado.",also:"También en zona:",von:"Voz del asistente activada",voff:"La voz está apagada: toque el altavoz para activarla",o:"Ap",h:"Máx",l:"Mín",c:"Cie",voice:"Voz del asistente",mute:"Silenciar asistente"},
+  en:{watch:"Watching the market",conn:"Connecting to the market…",inzone:"{n} indices in zone",analyzing:"Analyzing {name}",rep:"Repeat",show:"Show",hide:"Hide",title:"Indices by confidence",tfl:"Timeframe",zc:"{n} in zone",price:"Price",sup:"Support",res:"Resistance",t1:"touch",tn:"touches",loading:"Loading…",nodata:"No data",ob95:"Extreme overbought",ob90:"Strong overbought",os95:"Extreme oversold",os90:"Strong oversold",near:"Approaching zone",normal:"Normal",strong:"Strong reading: high confidence and price next to a level touched several times.",fine:"Automatic reading of the RSI and chart levels. It is not a recommendation and does not guarantee the result.",also:"Also in zone:",von:"Assistant voice on",voff:"Voice is off: tap the speaker to turn it on",o:"O",h:"H",l:"L",c:"C",voice:"Assistant voice",mute:"Mute assistant"},
+  pt:{watch:"Vigiando o mercado",conn:"Conectando ao mercado…",inzone:"{n} índices na zona",analyzing:"Analisando {name}",rep:"Repetir",show:"Mostrar",hide:"Ocultar",title:"Índices por confiança",tfl:"Tempo gráfico",zc:"{n} na zona",price:"Preço",sup:"Suporte",res:"Resistência",t1:"toque",tn:"toques",loading:"Carregando…",nodata:"Sem dados",ob95:"Sobrecompra extrema",ob90:"Sobrecompra forte",os95:"Sobrevenda extrema",os90:"Sobrevenda forte",near:"Aproximando-se da zona",normal:"Normal",strong:"Leitura forte: confiança alta e preço junto a um nível tocado várias vezes.",fine:"Leitura automática do RSI e dos níveis do gráfico. Não é uma recomendação nem garante o resultado.",also:"Também na zona:",von:"Voz do assistente ativada",voff:"A voz está desligada: toque no alto-falante para ativá-la",o:"Ab",h:"Máx",l:"Mín",c:"Fe",voice:"Voz do assistente",mute:"Silenciar assistente"},
+  fr:{watch:"Surveillance du marché",conn:"Connexion au marché…",inzone:"{n} indices en zone",analyzing:"Analyse de {name}",rep:"Répéter",show:"Afficher",hide:"Masquer",title:"Indices par confiance",tfl:"Unité de temps",zc:"{n} en zone",price:"Prix",sup:"Support",res:"Résistance",t1:"contact",tn:"contacts",loading:"Chargement…",nodata:"Pas de données",ob95:"Surachat extrême",ob90:"Surachat fort",os95:"Survente extrême",os90:"Survente forte",near:"Proche de la zone",normal:"Normal",strong:"Lecture forte : confiance élevée et prix près d'un niveau touché plusieurs fois.",fine:"Lecture automatique du RSI et des niveaux du graphique. Ce n'est pas une recommandation et le résultat n'est pas garanti.",also:"Aussi en zone :",von:"Voix de l'assistant activée",voff:"La voix est coupée : touchez le haut-parleur pour l'activer",o:"O",h:"H",l:"B",c:"C",voice:"Voix de l'assistant",mute:"Couper l'assistant"},
+  ar:{watch:"مراقبة السوق",conn:"جارٍ الاتصال بالسوق…",inzone:"{n} مؤشرات في المنطقة",analyzing:"تحليل {name}",rep:"إعادة",show:"عرض",hide:"إخفاء",title:"المؤشرات حسب الثقة",tfl:"الإطار الزمني",zc:"{n} في المنطقة",price:"السعر",sup:"دعم",res:"مقاومة",t1:"لمسة",tn:"لمسات",loading:"جارٍ التحميل…",nodata:"لا توجد بيانات",ob95:"تشبع شرائي شديد",ob90:"تشبع شرائي قوي",os95:"تشبع بيعي شديد",os90:"تشبع بيعي قوي",near:"يقترب من المنطقة",normal:"عادي",strong:"قراءة قوية: ثقة عالية والسعر بجانب مستوى تم لمسه عدة مرات.",fine:"قراءة تلقائية لمؤشر RSI ومستويات الرسم البياني. ليست توصية ولا تضمن النتيجة.",also:"أيضًا في المنطقة:",von:"تم تشغيل صوت المساعد",voff:"الصوت متوقف: اضغط على السماعة لتشغيله",o:"ف",h:"أ",l:"أد",c:"إ",voice:"صوت المساعد",mute:"كتم المساعد"},
+  id:{watch:"Memantau pasar",conn:"Menghubungkan ke pasar…",inzone:"{n} indeks di zona",analyzing:"Menganalisis {name}",rep:"Ulangi",show:"Tampilkan",hide:"Sembunyikan",title:"Indeks menurut keyakinan",tfl:"Kerangka waktu",zc:"{n} di zona",price:"Harga",sup:"Support",res:"Resistance",t1:"sentuhan",tn:"sentuhan",loading:"Memuat…",nodata:"Tidak ada data",ob95:"Jenuh beli ekstrem",ob90:"Jenuh beli kuat",os95:"Jenuh jual ekstrem",os90:"Jenuh jual kuat",near:"Mendekati zona",normal:"Normal",strong:"Bacaan kuat: keyakinan tinggi dan harga di dekat level yang disentuh beberapa kali.",fine:"Bacaan otomatis RSI dan level grafik. Ini bukan rekomendasi dan tidak menjamin hasil.",also:"Juga di zona:",von:"Suara asisten aktif",voff:"Suara mati: ketuk speaker untuk menyalakannya",o:"B",h:"T",l:"R",c:"Tt",voice:"Suara asisten",mute:"Bisukan asisten"},
+  vi:{watch:"Đang theo dõi thị trường",conn:"Đang kết nối thị trường…",inzone:"{n} chỉ số trong vùng",analyzing:"Đang phân tích {name}",rep:"Lặp lại",show:"Hiện",hide:"Ẩn",title:"Chỉ số theo độ tin cậy",tfl:"Khung thời gian",zc:"{n} trong vùng",price:"Giá",sup:"Hỗ trợ",res:"Kháng cự",t1:"lần chạm",tn:"lần chạm",loading:"Đang tải…",nodata:"Không có dữ liệu",ob95:"Quá mua cực độ",ob90:"Quá mua mạnh",os95:"Quá bán cực độ",os90:"Quá bán mạnh",near:"Đang tiến gần vùng",normal:"Bình thường",strong:"Tín hiệu mạnh: độ tin cậy cao và giá gần một mức đã chạm nhiều lần.",fine:"Đọc tự động RSI và các mức trên biểu đồ. Đây không phải khuyến nghị và không đảm bảo kết quả.",also:"Cũng trong vùng:",von:"Đã bật giọng trợ lý",voff:"Giọng nói đang tắt: chạm loa để bật",o:"M",h:"C",l:"T",c:"Đ",voice:"Giọng trợ lý",mute:"Tắt trợ lý"},
+  ru:{watch:"Слежу за рынком",conn:"Подключение к рынку…",inzone:"{n} индексов в зоне",analyzing:"Анализ {name}",rep:"Повторить",show:"Показать",hide:"Скрыть",title:"Индексы по уверенности",tfl:"Таймфрейм",zc:"{n} в зоне",price:"Цена",sup:"Поддержка",res:"Сопротивление",t1:"касание",tn:"касаний",loading:"Загрузка…",nodata:"Нет данных",ob95:"Экстремальная перекупленность",ob90:"Сильная перекупленность",os95:"Экстремальная перепроданность",os90:"Сильная перепроданность",near:"Приближается к зоне",normal:"Норма",strong:"Сильный сигнал: высокая уверенность и цена у уровня, который касались несколько раз.",fine:"Автоматическое чтение RSI и уровней графика. Это не рекомендация и не гарантия результата.",also:"Также в зоне:",von:"Голос ассистента включён",voff:"Голос выключен: нажмите на динамик, чтобы включить",o:"О",h:"М",l:"Мн",c:"З",voice:"Голос ассистента",mute:"Выключить ассистента"}
+};
+var LL = LX[window.MTS_LANG] || LX.en;
+function L(k, v){ var t = LL[k] || LX.en[k] || k; if (v) Object.keys(v).forEach(function(x){ t = t.replace("{"+x+"}", v[x]); }); return t; }
+function touchesTxt(n){ return n + " " + (n === 1 ? L("t1") : L("tn")); }
+/* Frases del asistente: español, inglés y portugués (los demás idiomas usan inglés) */
+var AIL = ({ es:"es", pt:"pt" })[window.MTS_LANG] || "en";
+var AIS = {
+  es:{ est:function(c,x){ return c ? (x ? "sobrecompra extrema" : "sobrecompra fuerte") : (x ? "sobreventa extrema" : "sobreventa fuerte"); },
+       p1:function(n,p,e,rsi,c){ return n+" llegó al "+p+" %. Está en "+e+": el RSI marca "+rsi+", muy "+(c?"por encima":"por debajo")+" de lo normal."; },
+       near:function(c,v,t){ return " El precio está "+(c?"debajo de una resistencia":"sobre un soporte")+" en "+v+" que ya tocó "+t+(t===1?" vez.":" veces."); },
+       far:function(c,v){ return " "+(c?"La resistencia más cercana":"El soporte más cercano")+" está en "+v+"."; },
+       st:function(n,c){ return " Lleva "+n+" velas "+(c?"alcistas":"bajistas")+" seguidas."; },
+       ema:function(c){ return " Además está "+(c?"por encima":"por debajo")+" de la media de 200, lo que refuerza la lectura."; },
+       more:function(n){ return n === 1 ? " Hay otro índice en zona." : " Hay otros " + n + " índices en zona."; },
+       none:function(n,p){ return "Ningún índice está en zona todavía. El más cercano es "+n+" con "+p+" %. Sigo vigilando y te aviso cuando alguno llegue al 90 %."; },
+       att:"Atención. " },
+  en:{ est:function(c,x){ return c ? (x ? "extreme overbought" : "strong overbought") : (x ? "extreme oversold" : "strong oversold"); },
+       p1:function(n,p,e,rsi,c){ return n+" reached "+p+" %. It is in "+e+": the RSI reads "+rsi+", far "+(c?"above":"below")+" normal."; },
+       near:function(c,v,t){ return " The price is "+(c?"just below a resistance":"sitting on a support")+" at "+v+" that has been touched "+t+(t===1?" time.":" times."); },
+       far:function(c,v){ return " The nearest "+(c?"resistance":"support")+" is at "+v+"."; },
+       st:function(n,c){ return " It has "+n+" "+(c?"bullish":"bearish")+" candles in a row."; },
+       ema:function(c){ return " It is also "+(c?"above":"below")+" the 200 average, which strengthens the reading."; },
+       more:function(n){ return n === 1 ? " One more index is in the zone." : " " + n + " more indices are in the zone."; },
+       none:function(n,p){ return "No index is in the zone yet. The closest is "+n+" at "+p+" %. I keep watching and will let you know when one reaches 90 %."; },
+       att:"Attention. " },
+  pt:{ est:function(c,x){ return c ? (x ? "sobrecompra extrema" : "sobrecompra forte") : (x ? "sobrevenda extrema" : "sobrevenda forte"); },
+       p1:function(n,p,e,rsi,c){ return n+" chegou a "+p+" %. Está em "+e+": o RSI marca "+rsi+", muito "+(c?"acima":"abaixo")+" do normal."; },
+       near:function(c,v,t){ return " O preço está "+(c?"logo abaixo de uma resistência":"sobre um suporte")+" em "+v+" que já foi tocad"+(c?"a ":"o ")+t+(t===1?" vez.":" vezes."); },
+       far:function(c,v){ return " "+(c?"A resistência mais próxima":"O suporte mais próximo")+" está em "+v+"."; },
+       st:function(n,c){ return " São "+n+" velas "+(c?"de alta":"de baixa")+" seguidas."; },
+       ema:function(c){ return " Além disso, está "+(c?"acima":"abaixo")+" da média de 200, o que reforça a leitura."; },
+       more:function(n){ return n === 1 ? " Há outro índice na zona." : " Há outros " + n + " índices na zona."; },
+       none:function(n,p){ return "Nenhum índice está na zona ainda. O mais próximo é "+n+" com "+p+" %. Continuo vigiando e aviso quando algum chegar a 90 %."; },
+       att:"Atenção. " }
+}[AIL];
+var AI_LOCALE = AIL === "es" ? (window.MTS_LANG === "es" ? (window.MTS_LOCALE || "es-CO") : "es-CO") : AIL === "pt" ? "pt-BR" : "en-US";
+
+/* ================= ÍNDICES POR CONFIANZA (tarjetas) ================= */
+function nearZone(r){
+  var lv = r.lv || {}, z = r.kind === "crash" ? (lv.resistances || [])[0] : (lv.supports || [])[0];
+  if (!z) return null;
+  var dist = r.kind === "crash" ? z.lo - r.price : r.price - z.hi;
+  return { z:z, near: dist <= (lv.tol || 0) * 2.5, label: r.kind === "crash" ? L("res") : L("sup") };
+}
+function sparkSvg(arr, col){
+  if (!arr || arr.length < 2) return "";
+  var mn = Math.min.apply(null, arr), mx = Math.max.apply(null, arr), rg = (mx - mn) || 1, pts = arr.map(function(v,i){ return (i*100/(arr.length-1)).toFixed(1) + "," + (38 - (v-mn)/rg*34).toFixed(1); }).join(" ");
+  return '<svg class="sp" viewBox="0 0 100 40" preserveAspectRatio="none"><polygon points="0,40 '+pts+' 100,40" fill="'+col+'"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+}
+function stateTxt(r){
+  var c = r.kind === "crash";
+  return (c ? "▼ " : "▲ ") + L(r.pct >= 95 ? (c ? "ob95" : "os95") : r.pct >= 90 ? (c ? "ob90" : "os90") : r.pct >= 75 ? "near" : "normal");
+}
+function renderCards(){
+  var box = $("cgrid"); if (!box) return;
+  var LS = list(), zone = LS.filter(function(r){ return !r.pending && r.pct >= 90; }).length;
+  $("ccZone").textContent = L("zc", { n:zone }) + " · " + tfName(S.tf);
+  $("ccZone").style.color = zone ? "var(--hot)" : "";
+  box.innerHTML = LS.map(function(r){
+    if (r.pending) return '<div class="cc pend '+r.kind+'"><div class="ccH"><b>'+r.name.toUpperCase()+'</b><span class="ccP">—</span></div><div class="ccR"><span>'+(S.errs[r.symbol] ? L("nodata") : L("loading"))+'</span></div></div>';
+    var d = C.decimals(r.price), col = r.kind === "crash" ? "#ff5470" : "#2ee6a6";
+    var pc = r.pct >= 95 ? "var(--crash)" : r.pct >= 90 ? "var(--hot)" : col;
+    var nz = nearZone(r), zl = nz ? fmt(r.kind === "crash" ? nz.z.lo : nz.z.hi, d) + " · " + touchesTxt(nz.z.touches) : "—";
+    return '<button class="cc '+r.kind+(r.pct >= 95 ? " z95" : r.pct >= 90 ? " z90" : "")+'" data-sym="'+r.symbol+'" aria-label="'+r.name+' '+r.pct+'%">' + sparkSvg(r.spark, col) +
+      '<div class="ccH"><b>'+r.name.toUpperCase()+'</b><span class="ccP" style="color:'+pc+'">'+r.pct+'%</span></div>' +
+      '<div class="ccS" style="color:'+col+'">'+stateTxt(r)+'</div>' +
+      '<div class="ccR"><span>'+L("price")+'</span><b>'+fmt(r.price,d)+'</b></div>' +
+      '<div class="ccR"><span>RSI '+CFG.rsiPeriod+'</span><b>'+fmt(r.rsi,1)+'</b></div>' +
+      '<div class="ccR z"><span>'+(nz ? nz.label : (r.kind === "crash" ? L("res") : L("sup")))+'</span><b>'+zl+'</b></div></button>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("button.cc"), function(b){ b.onclick = function(){ openChart(b.getAttribute("data-sym")); }; });
+}
+
+/* ================= ASISTENTE "MIRA IA" (lee el mercado y habla) ================= */
+var AI = { open:false, voice: store("aiVoice") !== false, text:"", speech:"", sym:null, talkT:null };
+var IC_VON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+var IC_VOFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>';
+function aiVoiceBtn(){ var b = $("aiVoice"); b.innerHTML = AI.voice ? IC_VON : IC_VOFF; b.classList.toggle("on", AI.voice); b.setAttribute("aria-label", AI.voice ? L("mute") : L("voice")); }
+function num(v, d){ return fmt(v, d); }
+function aiRead(r){
+  var d = C.decimals(r.price), crash = r.kind === "crash", nz = nearZone(r), st = Math.abs(r.streak || 0), T = AIS;
+  var p1 = T.p1(r.name, r.pct, T.est(crash, r.pct >= 95), num(r.rsi,1), crash);
+  var p2 = "";
+  if (nz) p2 = nz.near ? T.near(crash, num(crash ? nz.z.lo : nz.z.hi, d), nz.z.touches) : T.far(crash, num(crash ? nz.z.lo : nz.z.hi, d));
+  var p3 = st >= 3 && ((crash && r.streak > 0) || (!crash && r.streak < 0)) ? T.st(st, crash) : "";
+  var p4 = r.emaOk ? T.ema(crash) : "";
+  var strong = r.pct >= 90 && nz && nz.near;
+  return { title: r.name.toUpperCase(), pct: r.pct, kind: r.kind, text: p1 + p2 + p3 + p4, strong: strong };
+}
+function aiUpdate(){
+  var LS = list().filter(function(r){ return !r.pending; });
+  if (!LS.length) { $("aiSt").innerHTML = '<i class="dot wait"></i>' + L("conn"); return; }
+  var top = LS[0], zone = LS.filter(function(r){ return r.pct >= 90; });
+  var html, speech;
+  if (top.pct >= 90) {
+    var a = aiRead(top), col = top.pct >= 95 ? "var(--crash)" : "var(--hot)";
+    $("aiSt").innerHTML = '<i class="dot on"></i>' + (zone.length > 1 ? L("inzone", { n:zone.length }) + " · " : "") + L("analyzing", { name:top.name }) + " · " + tfName(S.tf);
+    html = '<div class="h"><b style="color:'+(top.kind === "crash" ? "var(--crash)" : "var(--boom)")+'">'+a.title+'</b><span style="color:'+col+'">'+a.pct+'%</span></div>' + a.text +
+      (a.strong ? '<div class="strong">'+L("strong")+'</div>' : "");
+    if (zone.length > 1) html += '<div style="margin-top:6px;color:var(--muted)">'+L("also")+' ' + zone.slice(1).map(function(r){ return r.name + " " + r.pct + "%"; }).join(" · ") + '</div>';
+    speech = a.text;
+    AI.sym = top.symbol;
+  } else {
+    $("aiSt").innerHTML = '<i class="dot on"></i>' + L("watch") + ' · ' + tfName(S.tf);
+    speech = AIS.none(top.name, top.pct);
+    html = '<div class="h"><b>'+L("watch")+'</b><span style="color:var(--muted)">'+top.pct+'%</span></div>' + speech;
+    AI.sym = null;
+  }
+  html += '<p class="fine">'+L("fine")+'</p>';
+  AI.speech = speech;
+  if (html !== AI.text) { AI.text = html; if (AI.open) $("aiBody").innerHTML = html; }
+}
+function aiTalk(ms){ var av = $("aiAv"); av.classList.add("talk"); clearTimeout(AI.talkT); AI.talkT = setTimeout(function(){ av.classList.remove("talk"); }, ms); }
+function aiSpeak(text){
+  if (!text) return;
+  var ms = Math.min(30000, 1200 + text.length * 62);
+  aiTalk(ms);
+  if (!AI.voice) return;
+  var lang = AI_LOCALE;
+  if (window.MTSNative && window.MTSNative.speak) { try { window.MTSNative.speak(text, lang); return; } catch(e){} }
+  if (window.speechSynthesis) {
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = 1;
+      var vs = speechSynthesis.getVoices().filter(function(v){ return v.lang && v.lang.slice(0,2) === lang.slice(0,2); });
+      if (vs.length) u.voice = vs[0];
+      u.onend = function(){ $("aiAv").classList.remove("talk"); };
+      speechSynthesis.speak(u);
+    } catch(e){}
+  }
+}
+function aiStop(){ $("aiAv").classList.remove("talk"); try { if (window.MTSNative && window.MTSNative.stopSpeak) window.MTSNative.stopSpeak(); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+function aiShow(open){ AI.open = open; $("aiBody").classList.toggle("hidden", !open); $("aiTog").textContent = open ? L("hide") : L("show"); if (open) $("aiBody").innerHTML = AI.text; }
+/* Cuando un índice llega al 90 % o al 95 %, el asistente lo explica en voz alta */
+function aiSignal(r, lv){
+  AI.q = AI.q || {};
+  var k = r.symbol; if (!AI.q[k] || AI.q[k].lv < lv) AI.q[k] = { sym:k, lv:lv };
+  clearTimeout(AI.qT);
+  AI.qT = setTimeout(function(){
+    var items = Object.keys(AI.q).map(function(x){ return AI.q[x]; }); AI.q = {};
+    var rs = items.map(function(it){ return { r:S.res[it.sym], lv:it.lv }; }).filter(function(x){ return x.r; })
+      .sort(function(a,b){ return b.r.pct - a.r.pct; });
+    if (!rs.length) return;
+    aiUpdate(); aiShow(true);
+    if (document.hidden) return;
+    var top = rs[0], txt = (top.lv >= 95 ? AIS.att : "") + aiRead(top.r).text;
+    if (rs.length > 1) txt += AIS.more(rs.length - 1);
+    aiSpeak(txt);
+  }, 1800);
+}
+aiVoiceBtn();
+$("aiRep").textContent = L("rep"); $("aiTog").textContent = L("show");
+(function(){ var h = $("ccZone").parentNode; h.firstChild.nodeValue = L("title") + " "; $("ccTfs").previousElementSibling.textContent = L("tfl");
+  var lg = document.querySelectorAll("#cv .lg2 span"); if (lg.length >= 5) { lg[3].lastChild.nodeValue = L("sup"); lg[4].lastChild.nodeValue = L("res"); } })();
+$("aiVoice").onclick = function(){ AI.voice = !AI.voice; store("aiVoice", AI.voice); aiVoiceBtn(); if (!AI.voice) aiStop(); else toast(L("von")); };
+$("aiRep").onclick = function(){ aiUpdate(); if (!AI.open) aiShow(true); var v = AI.voice; if (!v) { toast(L("voff")); aiTalk(1800); return; } aiSpeak(AI.speech); };
+$("aiTog").onclick = function(){ aiShow(!AI.open); };
 
 /* ================= HOJA DE DETALLE ================= */
 function openSheet(sym){ S.sheetSym = sym; renderSheet(); $("shade").classList.add("on"); $("sheet").classList.add("on"); }
@@ -1740,9 +1999,9 @@ function drawRsi(cv, r){
 var CV = { open:false, sym:null, tf:300, chart:null, candles:[], lines:[] };
 var TZ = -new Date().getTimezoneOffset()*60;
 function openChart(sym){
-  CV.sym = sym; CV.tf = S.tf; CV.open = true;
+  if (S.sheetSym) closeSheet();
+  CV.sym = sym; CV.tf = S.tf; CV.open = true; CV.mtf = {}; CV.lv = null; CV.hover = null;
   show("cv"); document.body.style.overflow = "hidden";
-  buildSeg($("cvTfs"), function(){ return CV.tf; }, function(v){ CV.tf = v; chartSubscribe(); });
   if (!CV.chart) {
     CV.chart = LightweightCharts.createChart($("chart"), {
       autoSize:true,
@@ -1755,12 +2014,20 @@ function openChart(sym){
     CV.e20 = CV.chart.addLineSeries({ color:"#ffd54a", lineWidth:2, priceLineVisible:false, lastValueVisible:false });
     CV.e50 = CV.chart.addLineSeries({ color:"#f59e0b", lineWidth:2, priceLineVisible:false, lastValueVisible:false });
     CV.e200 = CV.chart.addLineSeries({ color:"#b794ff", lineWidth:2, priceLineVisible:false, title:"EMA200" });
+    CV.chart.timeScale().subscribeVisibleLogicalRangeChange(function(){ drawZones(); });
+    CV.chart.subscribeCrosshairMove(function(p){ CV.hover = (p && p.seriesData && p.seriesData.get(CV.cs)) || null; showOhlc(); });
+    if (window.ResizeObserver) new ResizeObserver(function(){ drawZones(); }).observe($("chartW"));
   }
-  CV.cs.setData([]); chartSubscribe();
+  var ix = ixOf(sym);
+  CV.chart.applyOptions({ watermark:{ visible:true, text:(ix ? ix.name : "").toUpperCase(), color:"rgba(183,148,255,0.07)", fontSize:40, fontFamily:"Sora, sans-serif", fontStyle:"800" } });
+  CV.cs.setData([]); [CV.e20,CV.e50,CV.e200].forEach(function(x){ x.setData([]); }); CV.cs.setMarkers([]);
+  buildMtf(); chartSubscribe(); mtfLoad();
+  clearInterval(CV.mtfT); CV.mtfT = setInterval(mtfLoad, 30000);
+  clearInterval(CV.zT); CV.zT = setInterval(drawZones, 600);
 }
 function chartSubscribe(){
   if (CV.subId && feed) { feed.send({ forget:CV.subId }); CV.subId = null; }
-  CV.candles = [];
+  CV.candles = []; CV.lv = null; drawZones(); mtfMark();
   if (CV.tf === S.tf && S.data[CV.sym]) { chartSet(S.data[CV.sym].slice()); return; }
   if (!feed) return;
   feed.request({ ticks_history:CV.sym, style:"candles", granularity:CV.tf, count:500, end:"latest", adjust_start_time:1, subscribe:1 }, 15000)
@@ -1780,8 +2047,8 @@ function chartRender(full){
     for (var i=1;i<rs.length;i++){
       var p = C.rsiToPct(rs[i], ix.kind, CFG), q = C.rsiToPct(rs[i-1], ix.kind, CFG);
       if (p >= 90 && (q == null || q < 90)) marks.push(ix.kind === "crash"
-        ? { time:a[i].time+TZ, position:"aboveBar", color:"#ff5470", shape:"arrowDown", text:(window.MTS_T?window.MTS_T("VENDER "+p+"%"):"VENDER "+p+"%") }
-        : { time:a[i].time+TZ, position:"belowBar", color:"#2ee6a6", shape:"arrowUp", text:(window.MTS_T?window.MTS_T("COMPRAR "+p+"%"):"COMPRAR "+p+"%") });
+        ? { time:a[i].time+TZ, position:"aboveBar", color:(p >= 95 ? "#ff5470" : "#ffc53d"), shape:"arrowDown", text:p+"%" }
+        : { time:a[i].time+TZ, position:"belowBar", color:(p >= 95 ? "#2ee6a6" : "#ffc53d"), shape:"arrowUp", text:p+"%" });
     }
     CV.cs.setMarkers(marks);
     CV.chart.timeScale().setVisibleLogicalRange({ from:a.length-90, to:a.length+6 });
@@ -1790,20 +2057,128 @@ function chartRender(full){
     [[CV.e20,20],[CV.e50,50],[CV.e200,200]].forEach(function(z){ var e = C.ema(closes,z[1]); if (e[e.length-1]!=null) z[0].update({ time:c.time+TZ, value:e[e.length-1] }); });
   }
   var r = C.analyze(ix, a, CFG, 0, 0), d = C.decimals(r.price);
+  CV.lv = C.levels(a); CV.d = d; showOhlc(); drawZones();
   CV.lines.forEach(function(l){ CV.cs.removePriceLine(l); });
   CV.lines = [];
   var sell = r.kind === "crash", col = sell ? "#ff5470" : "#2ee6a6";
   $("cvName").textContent = r.name;
   $("cvSub").textContent = ix.symbol + " · " + tfName(CV.tf) + " · " + fmt(r.price,d);
-  $("cvSig").textContent = (sell ? "▼ " : "▲ ") + r.side + " " + r.pct + "%" + (r.pct >= 95 ? " · RSI EXTREMO" : "");
+  $("cvSig").textContent = (sell ? "▼ " : "▲ ") + r.pct + "% · " + stateTxt(r).slice(2);
   $("cvSig").style.cssText = "color:"+col+";background:"+col+"1c;border:1px solid "+col+"66";
   $("cvFoot").textContent = "Precio " + fmt(r.price,d) + "  ·  RSI " + fmt(r.rsi,1);
 }
-function closeChart(){ CV.open = false; if (CV.subId && feed) { feed.send({ forget:CV.subId }); CV.subId = null; } hide("cv"); document.body.style.overflow = ""; }
+function closeChart(){ CV.open = false; clearInterval(CV.mtfT); clearInterval(CV.zT); if (CV.subId && feed) { feed.send({ forget:CV.subId }); CV.subId = null; } hide("cv"); document.body.style.overflow = ""; }
+
+/* Barra con los datos de la vela (apertura, máximo, mínimo, cierre) */
+function showOhlc(){
+  var a = CV.candles, c = CV.hover || (a.length ? a[a.length-1] : null), d = CV.d || 2;
+  if (!c || c.open == null) { $("cvOhlc").innerHTML = ""; return; }
+  var col = c.close >= c.open ? "var(--boom)" : "var(--crash)";
+  $("cvOhlc").innerHTML = [L("o"),c.open,L("h"),c.high,L("l"),c.low,L("c"),c.close].reduce(function(h,v,i,arr){ return i % 2 ? h : h + '<span>'+v+' <b style="color:'+col+'">'+fmt(arr[i+1],d)+'</b></span>'; }, "");
+}
+
+/* Zonas de soporte (verde) y resistencia (roja) dibujadas sobre el gráfico */
+function drawZones(){
+  var cv = $("cvZones"); if (!cv || !CV.open) return;
+  var W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+  if (!W || !H) return;
+  if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)) { cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
+  var g = cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  if (!CV.lv || !CV.chart) return;
+  var pw = CV.chart.timeScale().width() || W, d = CV.d || 2;
+  g.font = "600 10px Sora, sans-serif"; g.textBaseline = "middle";
+  function zone(z, sup){
+    var y1 = CV.cs.priceToCoordinate(z.hi), y2 = CV.cs.priceToCoordinate(z.lo);
+    if (y1 == null || y2 == null) return;
+    if (y2 - y1 < 3) { var m = (y1+y2)/2; y1 = m - 1.5; y2 = m + 1.5; }
+    if (y2 < 0 || y1 > H) return;
+    var c = sup ? "46,230,166" : "255,84,112";
+    g.fillStyle = "rgba("+c+",0.13)"; g.fillRect(0, y1, pw, y2 - y1);
+    g.fillStyle = "rgba("+c+",0.75)"; g.fillRect(0, y1, pw, 1); g.fillRect(0, y2 - 1, pw, 1);
+    var t = (sup ? L("sup") : L("res")) + " " + fmt(z.lo,d) + " – " + fmt(z.hi,d) + " · " + touchesTxt(z.touches);
+    var tw = g.measureText(t).width + 12, y = sup ? y2 + 9 : y1 - 9;
+    if (y < 8) y = y2 + 9; if (y > H - 8) y = y1 - 9;
+    labels.push({ t:t, tw:tw, y:y, c:c });
+  }
+  var labels = [];
+  CV.lv.resistances.forEach(function(z){ zone(z, false); });
+  CV.lv.supports.forEach(function(z){ zone(z, true); });
+  // separa las etiquetas para que no se encimen
+  labels.sort(function(a,b){ return a.y - b.y; });
+  for (var i=1;i<labels.length;i++) if (labels[i].y - labels[i-1].y < 18) labels[i].y = labels[i-1].y + 18;
+  for (var j=labels.length-2;j>=0;j--) if (labels[j+1].y > H - 8) { labels[j+1].y = H - 8; if (labels[j+1].y - labels[j].y < 18) labels[j].y = labels[j+1].y - 18; }
+  labels.forEach(function(lb){
+    var x = Math.max(4, pw - lb.tw - 6), y = lb.y;
+    g.fillStyle = "rgba(12,11,20,0.88)"; g.strokeStyle = "rgba("+lb.c+",0.8)"; g.lineWidth = 1;
+    if (g.roundRect) { g.beginPath(); g.roundRect(x, y - 8, lb.tw, 16, 5); g.fill(); g.stroke(); } else { g.fillRect(x, y-8, lb.tw, 16); g.strokeRect(x, y-8, lb.tw, 16); }
+    g.fillStyle = "rgb("+lb.c+")"; g.fillText(lb.t, x + 6, y + 0.5);
+  });
+}
+
+/* Franja de temporalidades: 1m, 5m, 15m, 30m, 1H, 4H, 1D */
+var MTF = [["1m",60],["5m",300],["15m",900],["30m",1800],["1H",3600],["4H",14400],["1D",86400]];
+function buildMtf(){
+  var box = $("cvMtf"); box.innerHTML = "";
+  MTF.forEach(function(t){
+    var b = document.createElement("button"); b.setAttribute("data-g", t[1]);
+    b.innerHTML = '<div class="mh"><b>'+t[0]+'</b><span class="cd">—</span><span class="ar"></span><span class="pr"></span></div><canvas></canvas>';
+    b.onclick = function(){ if (CV.tf === t[1]) return; CV.tf = t[1]; chartSubscribe(); };
+    box.appendChild(b);
+  });
+  mtfMark();
+}
+function mtfMark(){
+  Array.prototype.forEach.call($("cvMtf").children, function(b){
+    var on = +b.getAttribute("data-g") === CV.tf; b.classList.toggle("on", on);
+    if (on && b.scrollIntoView) try { b.scrollIntoView({ block:"nearest", inline:"nearest" }); } catch(e){}
+  });
+}
+function mtfData(g){ return g === CV.tf && CV.candles.length ? CV.candles : (g === S.tf && S.data[CV.sym] ? S.data[CV.sym] : CV.mtf[g]); }
+function mtfLoad(){
+  if (!CV.open || !feed) return;
+  var sym = CV.sym;
+  MTF.forEach(function(t, k){
+    var g = t[1]; if (g === S.tf || g === CV.tf) return;
+    setTimeout(function(){
+      if (!CV.open || CV.sym !== sym || !feed) return;
+      feed.request({ ticks_history:sym, style:"candles", granularity:g, count:120, end:"latest", adjust_start_time:1 }, 12000).then(function(m){
+        if (m && m.candles && CV.open && CV.sym === sym) { CV.mtf[g] = toCandles(m.candles); CV.mtf[g].lv = C.levels(CV.mtf[g], { look:120 }); }
+      });
+    }, k * 150);
+  });
+}
+function cdTxt(sec){ var h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s2 = sec%60; return (h ? h + ":" + ("0"+m).slice(-2) : m) + ":" + ("0"+s2).slice(-2); }
+function mtfTick(){
+  var now = Math.floor(Date.now()/1000), d = CV.d || 2;
+  Array.prototype.forEach.call($("cvMtf").children, function(b){
+    var g = +b.getAttribute("data-g"), a = mtfData(g);
+    b.querySelector(".cd").textContent = cdTxt(g - (now % g));
+    var cv = b.querySelector("canvas"); if (!a || a.length < 3) return;
+    var last = a[a.length-1], up = last.close >= last.open;
+    var ar = b.querySelector(".ar"); ar.textContent = up ? "↑" : "↓"; ar.style.color = up ? "var(--boom)" : "var(--crash)";
+    b.querySelector(".pr").textContent = fmt(last.close, last.close >= 1000 ? 0 : 2);
+    var lv = a.lv || (g === CV.tf ? CV.lv : null) || (a.lv = C.levels(a, { look:120 }));
+    var W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1; if (!W) return;
+    cv.width = W*dpr; cv.height = H*dpr; var x = cv.getContext("2d"); x.scale(dpr,dpr);
+    var arr = a.slice(-60), mn = Infinity, mx = -Infinity;
+    arr.forEach(function(c){ mn = Math.min(mn, c.low); mx = Math.max(mx, c.high); });
+    var rg = (mx - mn) || 1, Y = function(v){ return 2 + (H-4) * (1 - (v - mn)/rg); };
+    [[lv.supports[0],"#2ee6a6"],[lv.resistances[0],"#ff5470"]].forEach(function(z){
+      if (!z[0]) return; var y = Y(z[0].lo > mx ? mx : z[0].hi < mn ? mn : (z[0].lo + z[0].hi)/2);
+      x.strokeStyle = z[1] + "88"; x.setLineDash([3,3]); x.beginPath(); x.moveTo(0,y); x.lineTo(W,y); x.stroke();
+    });
+    x.setLineDash([]); x.lineWidth = 1.3;
+    for (var i=1;i<arr.length;i++){
+      x.strokeStyle = arr[i].close >= arr[i-1].close ? "#2ee6a6" : "#ff5470";
+      x.beginPath(); x.moveTo((i-1)*W/(arr.length-1), Y(arr[i-1].close)); x.lineTo(i*W/(arr.length-1), Y(arr[i].close)); x.stroke();
+    }
+  });
+}
 $("cvClose").onclick = closeChart;
 
 window.MTS_closeChart = function(){ if (CV.open) { closeChart(); return true; } if (S.sheetSym) { closeSheet(); return true; } return false; };
 
+if (location.hostname === "localhost" && /demo=1/.test(location.search)) window.MTS_DEMO = function(){ S.user = "demo@local"; startApp(); };
 if ("serviceWorker" in navigator && location.host !== "appassets.androidplatform.net" && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
 </script>

@@ -115,9 +115,70 @@
     };
   }
 
+
+  /* Zonas de soporte y resistencia: busca giros (máximos y mínimos locales),
+     junta los que están a la misma altura y cuenta cuántas veces se tocaron. */
+  function levels(candles, opt) {
+    opt = opt || {};
+    const n = candles ? candles.length : 0;
+    if (n < 30) return { supports: [], resistances: [] };
+    const a = candles.slice(-Math.min(n, opt.look || 300));
+    const price = a[a.length - 1].close;
+    const at = atr(a, 14) || price * 0.001;
+    const tol = Math.max(at * 0.8, price * 0.00025);
+    const k = opt.k || 3, pts = [];
+    for (let i = k; i < a.length - 1; i++) {
+      let hi = true, lo = true;
+      for (let j = i - k; j <= Math.min(a.length - 1, i + k); j++) {
+        if (j === i) continue;
+        if (a[j].high > a[i].high) hi = false;
+        if (a[j].low < a[i].low) lo = false;
+      }
+      if (hi) pts.push({ p: a[i].high, i, t: "h" });
+      if (lo) pts.push({ p: a[i].low, i, t: "l" });
+    }
+    pts.sort((x, y) => x.p - y.p);
+    const groups = [];
+    pts.forEach(pt => {
+      const g = groups[groups.length - 1];
+      if (g && pt.p - g.lo <= tol) { g.items.push(pt); g.hi = Math.max(g.hi, pt.p); }
+      else groups.push({ lo: pt.p, hi: pt.p, items: [pt] });
+    });
+    const zones = groups.map(g => {
+      let lo = g.lo, hi = g.hi;
+      const minW = tol * 0.35;
+      if (hi - lo < minW) { const m = (hi + lo) / 2; lo = m - minW / 2; hi = m + minW / 2; }
+      return { lo, hi, touches: g.items.length, last: Math.max.apply(null, g.items.map(x => x.i)) };
+    });
+    const score = z => z.touches * 2 + z.last / a.length;
+    const sup = zones.filter(z => z.hi < price).sort((x, y) => y.hi - x.hi);
+    const res = zones.filter(z => z.lo > price).sort((x, y) => x.lo - y.lo);
+    // el nivel más cercano siempre, y luego los más tocados
+    // el nivel más cercano siempre, y luego los más tocados, sin zonas pegadas entre sí
+    function pick(list) {
+      if (!list.length) return [];
+      const out = [list[0]], gap = tol * 2.5;
+      const far = z => out.every(o => z.lo - o.hi > gap || o.lo - z.hi > gap);
+      list.slice(1).sort((x, y) => score(y) - score(x)).forEach(z => { if (out.length < (opt.max || 3) && z.touches >= 2 && far(z)) out.push(z); });
+      return out;
+    }
+    return { supports: pick(sup), resistances: pick(res), tol };
+  }
+
+  // Velas seguidas del mismo color al final (+ alcistas, - bajistas)
+  function streak(candles) {
+    if (!candles || !candles.length) return 0;
+    let n = 0;
+    const dir = c => (c.close > c.open ? 1 : c.close < c.open ? -1 : 0);
+    const d0 = dir(candles[candles.length - 1]);
+    if (!d0) return 0;
+    for (let i = candles.length - 1; i >= 0; i--) { if (dir(candles[i]) === d0) n++; else break; }
+    return n * d0;
+  }
+
   function decimals(price) { return price >= 1000 ? 2 : price >= 100 ? 2 : 3; }
 
-  const api = { INDICES, resolveSymbols, ema, rsiSeries, atr, rsiToPct, analyze, decimals };
+  const api = { INDICES, resolveSymbols, ema, rsiSeries, atr, rsiToPct, analyze, decimals, levels, streak };
   root.MTCore = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : globalThis);

@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Boom &amp; Crash">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="lightweight-charts.js"></script>
-<script src="config.js?v=150"></script>
-<script src="core.js?v=150"></script>
-<script src="i18n_packs.js?v=150"></script>
-<script src="i18n.js?v=150"></script>
+<script src="config.js?v=160"></script>
+<script src="core.js?v=160"></script>
+<script src="i18n_packs.js?v=160"></script>
+<script src="i18n.js?v=160"></script>
 <style>
 :root{
   --bg:#0c0b14; --bg2:#12111d; --card2:#1a1829; --line:#2a2740; --line2:#3a3658;
@@ -77,6 +77,24 @@ input{font:inherit;color:inherit}
 .plan .badge{position:absolute;top:-10px;right:14px;background:var(--boom);color:#04140d;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.3px}
 .plan .pdot{position:absolute;top:18px;right:16px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line2)}
 .plan.on .pdot{border-color:var(--vio);background:radial-gradient(circle,var(--vio) 45%,transparent 50%)}
+.brk{margin:8px 0 4px;padding:12px;border-radius:16px;border:1px solid var(--line2);background:var(--card2)}
+.brk .bh{display:flex;justify-content:space-between;font-family:var(--head);font-weight:800;font-size:13px;margin-bottom:8px}
+.brk .bh small{color:var(--muted);font-weight:400}
+.brk .bg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.brk button{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:12.5px;text-align:left}
+.brk button b{font-family:var(--head);font-size:16px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -4px 4px;padding:2px 4px 6px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:46%;margin:0;scroll-snap-align:start}
+.gal img{display:block;width:100%;aspect-ratio:1/2;object-fit:cover;border-radius:14px;border:1px solid var(--line2);background:var(--bg2)}
+.gal figcaption{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:6px;text-align:center}
+.galDots{display:flex;justify-content:center;gap:5px;margin-bottom:6px}
+.galDots i{width:6px;height:6px;border-radius:3px;background:var(--line2);transition:width .2s,background .2s}
+.galDots i.on{width:16px;background:var(--vio2)}
+.feats{list-style:none;padding:0;margin:10px 0 2px;display:grid;gap:6px;font-size:13.5px}
+.feats li{display:flex;gap:8px;align-items:flex-start}.feats li b{color:var(--boom)}
+.autoRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 2px;padding:12px 14px;border-radius:16px;border:1px solid var(--line2);background:var(--card2)}
+.autoRow span{font-size:13.5px;font-weight:600}.autoRow small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
 .trialbox{display:flex;gap:10px;align-items:flex-start;background:#2ee6a614;border:1px solid #2ee6a640;color:var(--text);border-radius:14px;padding:12px;font-size:13.5px;line-height:1.45;margin-top:8px}
 .fine{font-size:11.5px;color:var(--faint);line-height:1.5;margin-top:10px;text-align:left}
 .link{color:var(--vio2);font-size:14px;margin-top:12px;display:inline-block;font-weight:600}
@@ -401,6 +419,9 @@ nav.tabs button.on:before{content:"";position:absolute;top:0;width:34px;height:3
     <div id="fPlans" class="hidden">
       <p style="font-family:var(--head);font-weight:800;font-size:20px;margin-bottom:4px" id="plansTitle">Elija su plan</p>
       <p class="small" style="margin:0;text-align:left" id="plansSub">Acceso completo al scanner, alertas y gráficos.</p>
+      <div class="gal" id="gal"></div>
+      <div class="galDots" id="galDots"></div>
+      <ul class="feats" id="feats"></ul>
       <div class="trialbox hidden"><span>⏳</span><span id="trialTxt">Todavía está en su prueba gratis. Si se suscribe ahora, el primer cobro se hace hoy.</span></div>
       <div class="plans">
         <button class="plan on" data-plan="anual"><span class="badge" id="saveBadge">AHORRA 16%</span><span class="pdot"></span>
@@ -408,6 +429,7 @@ nav.tabs button.on:before{content:"";position:absolute;top:0;width:34px;height:3
         <button class="plan" data-plan="mensual"><span class="pdot"></span>
           <div class="pt">Mensual</div><div class="pp"><span id="prMensual">US$ 0,99</span> <small>/ mes</small></div><div class="pd">Pago mes a mes</div></button>
       </div>
+      <div class="autoRow" id="autoRow"><span id="autoLbl">🔁 Pago automático<small id="autoTxt">Se renueva solo; puede cancelar cuando quiera.</small></span><button class="sw on" id="swAuto" aria-label="Pago automático"></button></div>
       <div class="msg" id="plansMsg"></div>
       <button class="btn btn-main" id="btnSubscribe">Suscribirme</button>
       <p class="fine hidden" id="plansFineIos">El pago se cobra a su cuenta de Apple al confirmar la compra. La suscripción se renueva automáticamente, salvo que la cancele al menos 24 horas antes de que termine el periodo. Puede gestionarla o cancelarla en Ajustes → su nombre → Suscripciones.</p>
@@ -583,10 +605,11 @@ nav.tabs button.on:before{content:"";position:absolute;top:0;width:34px;height:3
         <button data-u="sub"><small>Con acceso</small><b id="uPen" style="color:var(--hot)">0</b></button>
         <button data-u="bloqueado"><small>Bloqueados</small><b id="uBlk" style="color:var(--crash)">0</b></button>
       </div>
+      <div class="brk hidden" id="uBrk"></div>
       <h3 class="sec" style="margin-top:14px">Planes</h3>
       <div class="sum" style="grid-template-columns:repeat(4,1fr)">
         <button data-u="prueba"><small>En prueba</small><b id="pPru" style="color:var(--hot)">0</b></button>
-        <button data-u="vencida"><small>Vencidos</small><b id="pVen" style="color:var(--crash)">0</b></button>
+        <button data-u="vencida"><small>Sin pagar</small><b id="pVen" style="color:var(--crash)">0</b></button>
         <button data-u="mensual"><small>Mensual</small><b id="pMen" style="color:var(--boom)">0</b></button>
         <button data-u="anual"><small>Anual</small><b id="pAnu" style="color:var(--vio2)">0</b></button>
       </div>
@@ -835,7 +858,7 @@ function checkAccess(user){
         // Primer ingreso: se crea su ficha (aunque todavía no haya verificado el correo,
         // así el administrador lo ve en el Panel y puede aprobarlo)
         var data = { email: email, estado: "activo", origen: play ? "play" : (installer() || "otro"),
-                     verificado: !!user.emailVerified, creado: now, ultimoAcceso: now, pruebaInicio: now };
+                     verificado: !!user.emailVerified, creado: now, ultimoAcceso: now };
         return F.setDoc(ref, data).then(function(){ return data; });
       }
       var u = d.data(), upd = { ultimoAcceso: now };
@@ -869,24 +892,13 @@ function srvNow(){ return Date.now() + TR.offset; }
 function trialActive(){ return TR.end > 0 && srvNow() < TR.end; }
 function inTrial(){ return !S.isAdmin && !S.manual && !SUB.active && trialActive(); }
 function deviceId(){ try { return window.MTSNative && window.MTSNative.deviceId ? (window.MTSNative.deviceId() || "") : ""; } catch(e){ return ""; } }
+/* Desde la versión 1.6.0 ya NO hay prueba gratis para cuentas nuevas: hay que pagar para entrar.
+   Quien ya había empezado su prueba antes conserva los días que le quedan. */
 function setupTrial(ref, u){
-  var F = fb.F, p = Promise.resolve(), devStart = 0, wrote = !!u.pruebaInicio;
-  if (!u.pruebaInicio) p = F.updateDoc(ref, { pruebaInicio: F.serverTimestamp() }).then(function(){ wrote = true; }, function(){});
-  var dev = deviceId();
-  if (dev) p = p.then(function(){
-    var dref = F.doc(fb.db, "dispositivos", dev);
-    return F.getDoc(dref).then(function(d){
-      if (d.exists()) { devStart = tsMs(d.data().inicio); return; }
-      return F.setDoc(dref, { inicio: F.serverTimestamp(), uid: S.uid });
-    }).catch(function(){});
-  });
-  return p.then(function(){ return F.getDoc(ref); }).then(function(d){
-    var x = d.data() || {}, start = tsMs(x.pruebaInicio) || (wrote ? 0 : tsMs(x.creado)), now = tsMs(x.ultimoAcceso);
-    if (now) TR.offset = now - Date.now();               // hora del servidor (no la del celular)
-    if (devStart && (!start || devStart < start)) start = devStart;  // una prueba por celular
-    TR.start = start; TR.end = start ? start + TRIAL_MS : 0;
-    TR.isNew = !!start && (tsMs(x.ultimoAcceso) || srvNow()) - start < 120000;   // recién empezó: mensaje de bienvenida
-  }).catch(function(){ TR.end = 0; });
+  var start = tsMs(u.pruebaInicio), now = tsMs(u.ultimoAcceso);
+  if (now) TR.offset = now - Date.now();               // hora del servidor (no la del celular)
+  TR.start = start; TR.end = start ? start + TRIAL_MS : 0; TR.isNew = false;
+  return Promise.resolve();
 }
 function startTrialApp(){
   startApp();
@@ -911,7 +923,7 @@ function startTrialWatch(){
   // Cuando se vence la prueba: si no tiene suscripción, se muestran los planes
   TR.endT = setTimeout(function(){ checkSubscription(false); }, Math.min(TR.end - srvNow() + 1500, 2147483000));
 }
-var SUB = { plan: "anual", info: null, active: null, timer: null };
+var SUB = { plan: "anual", info: null, active: null, timer: null, auto: true };
 function T(x){ try { return window.MTS_T ? window.MTS_T(x) : x; } catch(e){ return x; } }
 function hasBilling(){ return !!(window.MTSNative && window.MTSNative.subQuery); }
 function nativeCall(fn, args, ms){
@@ -939,17 +951,20 @@ function webPlans(){
     : T("La suscripción se hace desde la app de Google Play. Entre con el mismo correo y su cuenta se mantiene.");
   $("btnRestore").classList.add("hidden");
 }
+var ADS = { on: null }; function syncAds(){} /* la versión web no tiene publicidad */
 function showPlans(note){
   stopApp(); hide("app"); show("home"); hide("fMain"); hide("authTabs"); hide("fForgot"); hide("fBlocked"); show("fPlans");
   var expired = TR.end > 0 && !trialActive(), trial = trialActive();
-  $("plansTitle").textContent = expired ? T("Su prueba gratis de 3 días terminó") : T("Elija su plan");
-  $("plansSub").textContent = expired ? T("Para seguir usando el scanner, las alertas y los gráficos, elija un plan.") : T("Acceso completo al scanner, alertas y gráficos.");
+  $("plansTitle").textContent = expired ? T("Su prueba gratis de 3 días terminó") : L("pwTitle");
+  $("plansSub").textContent = expired ? T("Para seguir usando el scanner, las alertas y los gráficos, elija un plan.") : L("pwSub");
+  buildGallery(); setAuto(SUB.auto);
   $("trialTxt").parentNode.classList.toggle("hidden", !trial);
   $("btnBackApp").classList.toggle("hidden", !trial);
   msg("plansMsg", note || "", false);
   loadPlanPrices();
   webPlans();
   window.scrollTo(0,0);
+  ADS.on = null; syncAds();
 }
 function selectPlan(p){
   SUB.plan = p;
@@ -957,9 +972,51 @@ function selectPlan(p){
   updateTrialText();
 }
 function updateTrialText(){
-  $("btnSubscribe").textContent = T("Suscribirme");
+  $("btnSubscribe").textContent = SUB.auto ? T("Suscribirme") : L("payOnce");
   webPlans();
 }
+/* Plan que se compra en Google Play: con pago automático, o un solo pago sin renovación */
+function buyPlanId(){ return SUB.auto ? SUB.plan : (SUB.plan === "anual" ? "anio-prepago" : "mes-prepago"); }
+function setAuto(on){
+  var hasPre = !!(SUB.info && SUB.info["mes-prepago"]);
+  $("autoRow").classList.toggle("hidden", !hasPre || IOS || !hasBilling());
+  if (!hasPre) on = true;
+  SUB.auto = on !== false;
+  $("swAuto").classList.toggle("on", SUB.auto);
+  $("autoTxt").textContent = SUB.auto ? L("autoOn") : L("autoOff");
+  var info = SUB.info || {}, m = info[SUB.auto ? "mensual" : "mes-prepago"], a = info[SUB.auto ? "anual" : "anio-prepago"];
+  if (m) $("prMensual").textContent = m.price;
+  if (a) $("prAnual").textContent = a.price;
+  var pm = document.querySelector('#fPlans .plan[data-plan="mensual"] .pd'), pt = document.querySelectorAll('#fPlans .plan .pt'), sm = document.querySelectorAll('#fPlans .plan .pp small');
+  if (pm) pm.textContent = SUB.auto ? T("Pago mes a mes") : L("once1m");
+  if (pt.length === 2) { pt[0].textContent = SUB.auto ? T("Anual") : L("y1"); pt[1].textContent = SUB.auto ? T("Mensual") : L("m1"); }
+  if (sm.length === 2) { sm[0].textContent = SUB.auto ? "/ " + T("año") : L("noRen"); sm[1].textContent = SUB.auto ? "/ " + T("mes") : L("noRen"); }
+  $("plansFine").textContent = !hasBilling() ? $("plansFine").textContent : SUB.auto
+    ? T("Google Play cobra el plan elegido y lo renueva en cada periodo, hasta que lo cancele. Puede cancelar en cualquier momento en Google Play → Pagos y suscripciones → Suscripciones.")
+    : L("fineOnce");
+  updateTrialText();
+}
+$("swAuto").onclick = function(){ setAuto(!SUB.auto); };
+var GAL = { built:false, i:0, t:null };
+function buildGallery(){
+  var box = $("gal");
+  if (!GAL.built) {
+    GAL.built = true;
+    box.innerHTML = [1,2,3,4,5,6].map(function(n){ return '<figure><img src="galeria/g'+n+'.jpg" alt="" loading="lazy"><figcaption>'+L("g"+n)+'</figcaption></figure>'; }).join("");
+    $("galDots").innerHTML = [1,2,3,4,5].map(function(){ return "<i></i>"; }).join("");
+    $("feats").innerHTML = ["f1","f2","f3","f4"].map(function(k){ return "<li><b>✓</b><span>"+L(k)+"</span></li>"; }).join("");
+    box.addEventListener("scroll", function(){ var w = box.firstChild ? box.firstChild.offsetWidth + 10 : 1; GAL.i = Math.round(box.scrollLeft / w); galDots(); }, { passive:true });
+    box.addEventListener("touchstart", function(){ clearInterval(GAL.t); }, { passive:true });
+  }
+  galDots();
+  clearInterval(GAL.t);
+  GAL.t = setInterval(function(){
+    if ($("fPlans").classList.contains("hidden")) return clearInterval(GAL.t);
+    var w = box.firstChild ? box.firstChild.offsetWidth + 10 : 0; if (!w) return;
+    GAL.i = (GAL.i + 1) % 5; box.scrollTo({ left: GAL.i * w, behavior: "smooth" });
+  }, 3500);
+}
+function galDots(){ Array.prototype.forEach.call($("galDots").children, function(d, k){ d.classList.toggle("on", k === Math.min(GAL.i, 4)); }); }
 function loadPlanPrices(){
   if (!hasBilling()) return;
   nativeCall("subPlans", [], 20000).then(function(r){
@@ -967,9 +1024,10 @@ function loadPlanPrices(){
     var info = {};
     r.plans.forEach(function(x){ info[x.plan] = x; });
     SUB.info = info;
-    if (info.mensual) $("prMensual").textContent = info.mensual.price;
+    setAuto(SUB.auto);
+    if (info.mensual && SUB.auto) $("prMensual").textContent = info.mensual.price;
     if (info.anual) {
-      $("prAnual").textContent = info.anual.price;
+      if (SUB.auto) $("prAnual").textContent = info.anual.price;
       if (info.anual.micros && info.anual.currency) {
         var m = info.anual.micros / 1e6 / 12;
         try { $("pdAnual").textContent = T("Equivale a") + " " + new Intl.NumberFormat(window.MTS_LOCALE || "es-CO", { style:"currency", currency: info.anual.currency, maximumFractionDigits: m >= 100 ? 0 : 2 }).format(m) + " " + T("al mes"); } catch(e){}
@@ -1017,7 +1075,8 @@ function updateSubRow(){
   if (tr) { $("btnManage").classList.add("hidden"); $("subTxt").textContent = T("termina el {f}").replace("{f}", fdate({ toDate: function(){ return new Date(TR.end - TR.offset); } })); return; }
   if (S.manual && !a) { $("subTxt").textContent = T("Acceso gratis otorgado por el administrador"); $("btnManage").classList.add("hidden"); return; }
   $("btnManage").classList.remove("hidden");
-  $("subTxt").textContent = (a.plan === "anual" ? T("Plan anual") : T("Plan mensual")) + " · " + (a.autoRenewing ? T("se renueva automáticamente") : T("cancelada, activa hasta el fin del periodo"));
+  var pre = /prepago/.test(a.plan || "");
+  $("subTxt").textContent = (/^an/.test(a.plan || "") ? T("Plan anual") : T("Plan mensual")) + " · " + (pre ? L("prepaidRow") : a.autoRenewing ? T("se renueva automáticamente") : T("cancelada, activa hasta el fin del periodo"));
 }
 function startSubWatch(){
   clearInterval(SUB.timer);
@@ -1031,7 +1090,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#fPlans .plan"), functio
 $("btnSubscribe").onclick = function(){
   if (!hasBilling()) { if (!WEB_IPHONE) window.open(PLAY_URL, "_blank", "noopener"); return; }
   var btn = this; btn.disabled = true; msg("plansMsg", T("Abriendo Google Play…"), true);
-  nativeCall("subBuy", [SUB.plan, S.uid || ""], 0).then(function(r){
+  nativeCall("subBuy", [buyPlanId(), S.uid || ""], 0).then(function(r){
     btn.disabled = false;
     if (r && r.ok && r.active) { msg("plansMsg", T("¡Listo! Su suscripción está activa."), true); SUB.active = r; saveSubToDb(r); toast(T("¡Bienvenido!")); return startApp(); }
     if (r && r.code === "USER_CANCELED") return msg("plansMsg", "");
@@ -1083,15 +1142,21 @@ function planU(u){
   if (ADMINS.indexOf((u.email||"").toLowerCase()) >= 0) return "admin";
   if (u.manual) return "gratis";
   var sb = u.suscripcion;
-  if (sb && sb.activa) return sb.plan === "anual" ? "anual" : "mensual";
+  if (sb && sb.activa) return sb.plan === "anio-prepago" ? "anioUnico" : sb.plan === "mes-prepago" ? "mesUnico" : sb.plan === "anual" ? "anual" : "mensual";
   if (trialEndU(u) > Date.now()) return "prueba";
   return "vencida";
 }
-var PLANES = ["prueba","vencida","mensual","anual"];
+var PLANES = ["prueba","vencida","mensual","anual","mesUnico","anioUnico","gratis"];
 function renderUsers(){
   var c = { activo:0, pendiente:0, bloqueado:0 }; USERS.forEach(function(u){ c[u.estado] = (c[u.estado]||0) + 1; });
-  var cp = { prueba:0, vencida:0, mensual:0, anual:0 }; USERS.forEach(function(u){ var k = planU(u); if (k in cp) cp[k]++; });
-  $("pPru").textContent = cp.prueba; $("pVen").textContent = cp.vencida; $("pMen").textContent = cp.mensual; $("pAnu").textContent = cp.anual;
+  var cp = { prueba:0, vencida:0, mensual:0, anual:0, mesUnico:0, anioUnico:0, gratis:0 }; USERS.forEach(function(u){ var k = planU(u); if (k in cp) cp[k]++; });
+  var acc = cp.mensual + cp.anual + cp.mesUnico + cp.anioUnico + cp.prueba + cp.gratis;
+  $("uBrk").innerHTML = '<div class="bh"><span>Usuarios con acceso: ' + acc + '</span><small>toque para ver la lista</small></div><div class="bg">' +
+    [["mensual","🔁 Mensual automático","var(--boom)"],["anual","🔁 Anual automático","var(--vio2)"],["mesUnico","1 mes sin renovación","var(--cyan)"],["anioUnico","1 año sin renovación","var(--cyan)"],["prueba","⏳ En prueba gratis","var(--hot)"],["gratis","★ Acceso gratis","var(--boom)"]]
+    .map(function(x){ return '<button data-k="'+x[0]+'"><span>'+x[1]+'</span><b style="color:'+x[2]+'">'+cp[x[0]]+'</b></button>'; }).join("") + '</div>';
+  Array.prototype.forEach.call($("uBrk").querySelectorAll("button"), function(b){ b.onclick = function(){ uFilter = b.getAttribute("data-k"); Array.prototype.forEach.call(document.querySelectorAll("#pgAdm .sum button"), function(x){ x.classList.remove("on"); }); renderUsers(); }; });
+  $("pMen").textContent = cp.mensual + cp.mesUnico; $("pAnu").textContent = cp.anual + cp.anioUnico;
+  $("pPru").textContent = cp.prueba; $("pVen").textContent = cp.vencida;
   $("uAll").textContent = USERS.length; $("uAct").textContent = c.activo; $("uPen").textContent = USERS.filter(hasAccessU).length; $("uBlk").textContent = c.bloqueado;
   var q = $("uSearch").value.trim().toLowerCase();
   var L = USERS.filter(function(u){ return (uFilter === "all" || (uFilter === "sub" ? hasAccessU(u) : PLANES.indexOf(uFilter) >= 0 ? planU(u) === uFilter : u.estado === uFilter)) && (!q || (u.email||"").indexOf(q) >= 0); });
@@ -1102,7 +1167,7 @@ function renderUsers(){
     else acts.push('<button data-a="quitar" data-id="'+u.id+'" style="color:var(--hot)">Quitar acceso gratis</button>');
     if (u.estado !== "bloqueado") acts.push('<button data-a="bloquear" data-id="'+u.id+'" style="color:var(--crash)">Bloquear</button>');
     var sb = u.suscripcion, subTxt = u.manual ? '<span style="color:var(--boom)">★ Acceso gratis (otorgado por usted)</span>' :
-      (sb && sb.activa ? '<span style="color:var(--boom)">✓ Suscripción ' + (sb.plan === "anual" ? "anual" : "mensual") + (sb.renueva ? "" : " (cancelada)") + '</span>' :
+      (sb && sb.activa ? '<span style="color:var(--boom)">✓ ' + (sb.plan === "mes-prepago" ? "Pagó 1 mes (sin renovación)" : sb.plan === "anio-prepago" ? "Pagó 1 año (sin renovación)" : "Suscripción " + (sb.plan === "anual" ? "anual" : "mensual") + (sb.renueva ? " · pago automático" : " (cancelada)")) + '</span>' :
        trialEndU(u) > Date.now() ? '<span style="color:var(--hot)">⏳ En prueba gratis hasta ' + fdate({ toDate: function(){ return new Date(trialEndU(u)); } }) + '</span>' :
        '<span style="color:var(--muted)">' + (trialEndU(u) ? 'Prueba gratis terminada · ' : '') + 'Sin suscripción activa</span>');
     return '<div class="urow"><div class="em">' + (u.email||"(sin correo)") + '<span class="st ' + u.estado + '">' + String(u.estado||"").toUpperCase() + '</span></div>' +
@@ -1122,7 +1187,10 @@ function renderUsers(){
   });
 }
 Array.prototype.forEach.call(document.querySelectorAll("#pgAdm .sum button"), function(b){
-  b.onclick = function(){ uFilter = b.getAttribute("data-u"); Array.prototype.forEach.call(document.querySelectorAll("#pgAdm .sum button"), function(x){ x.classList.toggle("on", x === b); }); renderUsers(); };
+  b.onclick = function(){
+    var k = b.getAttribute("data-u");
+    if (k === "activo" || k === "sub") $("uBrk").classList.toggle("hidden", uFilter === k && !$("uBrk").classList.contains("hidden")); else $("uBrk").classList.add("hidden");
+    uFilter = k; Array.prototype.forEach.call(document.querySelectorAll("#pgAdm .sum button"), function(x){ x.classList.toggle("on", x === b); }); renderUsers(); };
 });
 $("uSearch").oninput = renderUsers;
 $("btnUReload").onclick = loadUsers;
@@ -1587,11 +1655,11 @@ Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"), funct
 function setFilter(f){
   S.filter = f;
   Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(x){ x.classList.toggle("on", x.getAttribute("data-f") === f); });
-  Array.prototype.forEach.call(document.querySelectorAll(".sum button"), function(x){ x.classList.toggle("on", x.getAttribute("data-f") === f); });
+  Array.prototype.forEach.call(document.querySelectorAll("#pgScan .sum button"), function(x){ x.classList.toggle("on", x.getAttribute("data-f") === f); });
   S.dirty = true; tickUi();
 }
 Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.onclick = function(){ setFilter(c.getAttribute("data-f")); }; });
-Array.prototype.forEach.call(document.querySelectorAll(".sum button"), function(c){
+Array.prototype.forEach.call(document.querySelectorAll("#pgScan .sum button"), function(c){
   c.onclick = function(){
     var f = c.getAttribute("data-f");
     if (f === "best") { var L = list().filter(function(r){ return !r.pending; }); if (L[0]) openSheet(L[0].symbol); return; }
@@ -1793,6 +1861,12 @@ var LX = {
   vi:{watch:"Đang theo dõi thị trường",conn:"Đang kết nối thị trường…",inzone:"{n} chỉ số trong vùng",analyzing:"Đang phân tích {name}",rep:"Lặp lại",show:"Hiện",hide:"Ẩn",title:"Chỉ số theo độ tin cậy",tfl:"Khung thời gian",zc:"{n} trong vùng",price:"Giá",sup:"Hỗ trợ",res:"Kháng cự",t1:"lần chạm",tn:"lần chạm",loading:"Đang tải…",nodata:"Không có dữ liệu",ob95:"Quá mua cực độ",ob90:"Quá mua mạnh",os95:"Quá bán cực độ",os90:"Quá bán mạnh",near:"Đang tiến gần vùng",normal:"Bình thường",strong:"Tín hiệu mạnh: độ tin cậy cao và giá gần một mức đã chạm nhiều lần.",fine:"Đọc tự động RSI và các mức trên biểu đồ. Đây không phải khuyến nghị và không đảm bảo kết quả.",also:"Cũng trong vùng:",von:"Đã bật giọng trợ lý",voff:"Giọng nói đang tắt: chạm loa để bật",o:"M",h:"C",l:"T",c:"Đ",voice:"Giọng trợ lý",mute:"Tắt trợ lý"},
   ru:{watch:"Слежу за рынком",conn:"Подключение к рынку…",inzone:"{n} индексов в зоне",analyzing:"Анализ {name}",rep:"Повторить",show:"Показать",hide:"Скрыть",title:"Индексы по уверенности",tfl:"Таймфрейм",zc:"{n} в зоне",price:"Цена",sup:"Поддержка",res:"Сопротивление",t1:"касание",tn:"касаний",loading:"Загрузка…",nodata:"Нет данных",ob95:"Экстремальная перекупленность",ob90:"Сильная перекупленность",os95:"Экстремальная перепроданность",os90:"Сильная перепроданность",near:"Приближается к зоне",normal:"Норма",strong:"Сильный сигнал: высокая уверенность и цена у уровня, который касались несколько раз.",fine:"Автоматическое чтение RSI и уровней графика. Это не рекомендация и не гарантия результата.",also:"Также в зоне:",von:"Голос ассистента включён",voff:"Голос выключен: нажмите на динамик, чтобы включить",o:"О",h:"М",l:"Мн",c:"З",voice:"Голос ассистента",mute:"Выключить ассистента"}
 };
+var PW = {
+  es:{pwTitle:"Desbloquee Boom & Crash Scanner",pwSub:"Pague una vez y entre de inmediato: scanner en vivo, alertas, gráficos y el asistente Mira IA. Sin publicidad dentro de la app.",g1:"Asistente Mira IA y confianza de cada índice",g2:"Soportes, resistencias y 7 temporalidades",g3:"Los 10 índices Boom & Crash en vivo",g4:"Detalle con RSI y EMA 200",g5:"Alertas al llegar al 90 % y al 95 %",g6:"Precios y nivel de cada índice",f1:"Los 10 índices Boom & Crash en tiempo real",f2:"Alertas al 90 % y 95 %, incluso con la app cerrada",f3:"Gráficos con soportes, resistencias y temporalidades",f4:"Asistente Mira IA que explica cada lectura en voz alta",autoOn:"Se renueva solo; puede cancelar cuando quiera.",autoOff:"Apagado: paga una sola vez y no se renueva.",payOnce:"Pagar una vez",once1m:"Un solo pago, sin renovación",m1:"1 mes",y1:"1 año",noRen:"· sin renovación",fineOnce:"Google Play cobra una sola vez. El acceso dura el periodo elegido y no se renueva; cuando termine, puede volver a pagar.",prepaidRow:"pago único, no se renueva"},
+  en:{pwTitle:"Unlock Boom & Crash Scanner",pwSub:"Pay once and get in right away: live scanner, alerts, charts and the Mira AI assistant. No ads inside the app.",g1:"Mira AI assistant and each index's confidence",g2:"Supports, resistances and 7 timeframes",g3:"All 10 Boom & Crash indices live",g4:"Details with RSI and EMA 200",g5:"Alerts at 90 % and 95 %",g6:"Prices and level of each index",f1:"All 10 Boom & Crash indices in real time",f2:"Alerts at 90 % and 95 %, even with the app closed",f3:"Charts with supports, resistances and timeframes",f4:"Mira AI assistant that explains each reading out loud",autoOn:"Renews automatically; cancel anytime.",autoOff:"Off: you pay once and it does not renew.",payOnce:"Pay once",once1m:"One payment, no renewal",m1:"1 month",y1:"1 year",noRen:"· no renewal",fineOnce:"Google Play charges once. Access lasts the chosen period and does not renew; when it ends, you can pay again.",prepaidRow:"one-time payment, does not renew"},
+  pt:{pwTitle:"Desbloqueie o Boom & Crash Scanner",pwSub:"Pague uma vez e entre na hora: scanner ao vivo, alertas, gráficos e a assistente Mira IA. Sem anúncios dentro do app.",g1:"Assistente Mira IA e confiança de cada índice",g2:"Suportes, resistências e 7 tempos gráficos",g3:"Os 10 índices Boom & Crash ao vivo",g4:"Detalhe com RSI e EMA 200",g5:"Alertas ao chegar a 90 % e 95 %",g6:"Preços e nível de cada índice",f1:"Os 10 índices Boom & Crash em tempo real",f2:"Alertas a 90 % e 95 %, mesmo com o app fechado",f3:"Gráficos com suportes, resistências e tempos gráficos",f4:"Assistente Mira IA que explica cada leitura em voz alta",autoOn:"Renova sozinho; cancele quando quiser.",autoOff:"Desligado: paga uma vez e não renova.",payOnce:"Pagar uma vez",once1m:"Um só pagamento, sem renovação",m1:"1 mês",y1:"1 ano",noRen:"· sem renovação",fineOnce:"O Google Play cobra uma única vez. O acesso dura o período escolhido e não renova; quando terminar, pode pagar de novo.",prepaidRow:"pagamento único, não renova"}
+};
+Object.keys(LX).forEach(function(k){ var src = PW[k] || PW.en; Object.keys(src).forEach(function(x){ LX[k][x] = src[x]; }); });
 var LL = LX[window.MTS_LANG] || LX.en;
 function L(k, v){ var t = LL[k] || LX.en[k] || k; if (v) Object.keys(v).forEach(function(x){ t = t.replace("{"+x+"}", v[x]); }); return t; }
 function touchesTxt(n){ return n + " " + (n === 1 ? L("t1") : L("tn")); }
@@ -2178,7 +2252,7 @@ $("cvClose").onclick = closeChart;
 
 window.MTS_closeChart = function(){ if (CV.open) { closeChart(); return true; } if (S.sheetSym) { closeSheet(); return true; } return false; };
 
-if (location.hostname === "localhost" && /demo=1/.test(location.search)) window.MTS_DEMO = function(){ S.user = "demo@local"; startApp(); };
+if (location.hostname === "localhost" && /demo=1/.test(location.search)) { window.MTS_DEMO = function(){ S.user = "demo@local"; startApp(); }; window.MTS_DEMO_PLANS = function(){ showPlans(); }; window.MTS_DEMO_USERS = function(list){ S.isAdmin = true; USERS = list; renderUsers(); }; }
 if ("serviceWorker" in navigator && location.host !== "appassets.androidplatform.net" && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
 </script>
